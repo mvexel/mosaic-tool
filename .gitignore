@@ -1,0 +1,3 @@
+target/
+*.mosaic.lock
+.DS_Store
