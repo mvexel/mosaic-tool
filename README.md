@@ -8,15 +8,19 @@ specification and storage engine.
 
 ## Install
 
-With stable Rust and a C compiler, from this checkout:
+With stable Rust and a C compiler, clone this repository and install from it:
 
 ```sh
+git clone https://github.com/mvexel/mosaic-tool.git
+cd mosaic-tool
 cargo install --locked --path .
 mosaic --help
 ```
 
 The package is named `mosaic-tool`; the installed executable is `mosaic`.
-Build without installing with `cargo build --release`.
+Build without installing with `cargo build --release --locked`.
+Neither the library nor this tool has been published to crates.io; use the
+checkout above rather than `cargo install mosaic-tool`.
 
 ## Commands
 
@@ -63,7 +67,10 @@ cargo test --locked
 
 The integration tests execute this repository's binary. They cover conversion,
 diff application and derivation, area extraction and validation, plus replication
-recovery. The format engine is vendored for reproducible standalone builds; see
+recovery. The format engine is vendored for reproducible standalone builds. It is a
+snapshot, so changes in the format repository do not reach this tool until the
+snapshot is updated. The format repository builds only a library; this repository
+owns the executable and all command-line tests. See
 [vendor/README.md](vendor/README.md) for provenance and updating instructions.
 Linux and macOS are supported. Format 1.0 is read and written by tool 0.1.0.
 
